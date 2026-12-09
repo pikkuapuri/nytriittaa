@@ -1,0 +1,24 @@
+name: Päivitä luvut
+on:
+  schedule:
+    - cron: "15 5 * * *"   # joka päivä klo 5.15 UTC (7.15 tai 8.15 Suomen aikaa)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-data.mjs
+      - name: Tallenna muutokset
+        run: |
+          if git diff --quiet -- data.json; then echo "Ei muutoksia"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Päivitä luvut $(date -u +%F)"
+          git push

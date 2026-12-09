@@ -1,0 +1,284 @@
+{
+  "updated": "2026-12-09",
+  "indicators": [
+    {
+      "id": "tyottomyysaste",
+      "group": "Työ",
+      "name": "Työttömyysaste (trendi, 15–74 v.)",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023M06",
+        "value": 7.1
+      },
+      "latest": {
+        "period": "2026M10",
+        "value": 10.6
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, työvoimatutkimus",
+        "url": "https://stat.fi/tilasto/tyti"
+      },
+      "note": "Korot, rakentamisen lama ja maailmantalous vaikuttavat työttömyyteen hallituksen päätösten ohella."
+    },
+    {
+      "id": "tyollisyysaste",
+      "group": "Työ",
+      "name": "Työllisyysaste (trendi, 20–64 v.)",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "down",
+      "auto": true,
+      "baseline": {
+        "period": "2023M06",
+        "value": 78.6
+      },
+      "latest": {
+        "period": "2026M10",
+        "value": 75.4
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, työvoimatutkimus",
+        "url": "https://stat.fi/tilasto/tyti"
+      },
+      "note": "Hallituksen oma tavoite oli nostaa työllisyyttä, joten tämä on sen itse valitsema mittari."
+    },
+    {
+      "id": "pitkaaikaistyottomat",
+      "group": "Työ",
+      "name": "Pitkäaikaistyöttömät (yli vuoden)",
+      "unit": "hlö",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": false,
+      "baseline": {
+        "period": "2023M06",
+        "value": 91000
+      },
+      "latest": {
+        "period": "2026M10",
+        "value": 142000
+      },
+      "series": [],
+      "source": {
+        "name": "TEM / Työmarkkinatori, työnvälitystilasto",
+        "url": "https://tyomarkkinatori.fi/uutiset/pitkaaikaistyottomyys-syvenee-yli-kaksi-vuotta-tyottomana-olleiden-maara-kasvaa"
+      },
+      "note": "Lähtötaso TEM:n kesäkuun 2023 työllisyyskatsauksesta (Demokraatti 25.7.2023)."
+    },
+    {
+      "id": "lomautetut",
+      "group": "Työ",
+      "name": "Kokoaikaisesti lomautetut",
+      "unit": "hlö",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": false,
+      "baseline": {
+        "period": "2023M06",
+        "value": 15800
+      },
+      "latest": {
+        "period": "2026M10",
+        "value": 13600
+      },
+      "series": [],
+      "source": {
+        "name": "TEM / Työmarkkinatori, työnvälitystilasto",
+        "url": "https://tyomarkkinatori.fi/uutiset/pitkaaikaistyottomyys-syvenee-yli-kaksi-vuotta-tyottomana-olleiden-maara-kasvaa"
+      },
+      "note": "Laski 20 % vuodessa. Näytetään, jotta sivu ei valikoi vain huonoja lukuja."
+    },
+    {
+      "id": "velkasuhde",
+      "group": "Talous",
+      "name": "Julkinen velka suhteessa BKT:hen",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023Q2",
+        "value": 74.6
+      },
+      "latest": {
+        "period": "2026Q2",
+        "value": 90.3
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, julkisyhteisöjen velka",
+        "url": "https://stat.fi/en/publication/cmfpc3qbubef408urs4gzsvdo"
+      },
+      "note": "Hallitus vastaa, että ilman sen säästöjä velka olisi kasvanut enemmän."
+    },
+    {
+      "id": "valtionvelka",
+      "group": "Talous",
+      "name": "Valtionvelka",
+      "unit": "mrd €",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023M07",
+        "value": 151.2,
+        "offset": "heinäkuu 2023"
+      },
+      "latest": {
+        "period": "2026M11",
+        "value": 201.5
+      },
+      "series": [],
+      "source": {
+        "name": "Valtiokonttori",
+        "url": "https://www.valtionvelka.fi"
+      },
+      "note": "Lähtötaso on heinäkuu 2023, koska kesäkuun lukua ei löytynyt. Euromäärään vaikuttaa myös inflaatio."
+    },
+    {
+      "id": "konkurssit",
+      "group": "Talous",
+      "name": "Konkurssit, 12 kk summa",
+      "unit": "kpl",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023",
+        "value": 3315
+      },
+      "latest": {
+        "period": "2025",
+        "value": 3906
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, konkurssit",
+        "url": "https://stat.fi/julkaisu/clmew6z5kodvn0bvxhlixdx1h"
+      },
+      "note": "Osa kasvusta on koronavuosina lykättyjen konkurssien purkautumista."
+    },
+    {
+      "id": "lapsikoyhyys",
+      "group": "Toimeentulo",
+      "name": "Lapsiköyhyys (pienituloisissa kotitalouksissa asuvat lapset)",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023",
+        "value": 12.2
+      },
+      "latest": {
+        "period": "2024",
+        "value": 13.8
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, tulonjakotilasto",
+        "url": "https://stat.fi/julkaisu/cmin81ch45kp507vzolnh5sky"
+      },
+      "note": "Tilasto ilmestyy noin vuoden viiveellä, joten tuorein luku on vuodelta 2024."
+    },
+    {
+      "id": "pienituloiset",
+      "group": "Toimeentulo",
+      "name": "Pienituloisten osuus väestöstä",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": {
+        "period": "2023",
+        "value": 13.4
+      },
+      "latest": {
+        "period": "2024",
+        "value": 14.2
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, tulonjakotilasto",
+        "url": "https://stat.fi/julkaisu/cmin81ch45kp507vzolnh5sky"
+      },
+      "note": "Raja on 60 % mediaanitulosta."
+    },
+    {
+      "id": "toimeentulotuki",
+      "group": "Toimeentulo",
+      "name": "Toimeentulotukea saaneet kotitaloudet",
+      "unit": "kpl",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": false,
+      "baseline": {
+        "period": "2023",
+        "value": 250493
+      },
+      "latest": {
+        "period": "2025",
+        "value": 256916
+      },
+      "series": [],
+      "source": {
+        "name": "Kela",
+        "url": "https://www.kela.fi/tietotarjotin/1330880-perustoimeentulotuen-kustannukset-nousivat-yli-miljardiin-euroon-vuonna-2025"
+      },
+      "note": "Kela mainitsee syyksi muiden etuuksien leikkaukset ja heikon työllisyyden."
+    },
+    {
+      "id": "asunnottomat",
+      "group": "Toimeentulo",
+      "name": "Asunnottomat yksinasuvat",
+      "unit": "hlö",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": false,
+      "baseline": {
+        "period": "2023",
+        "value": 3429,
+        "approx": true
+      },
+      "latest": {
+        "period": "2025",
+        "value": 4579
+      },
+      "series": [],
+      "source": {
+        "name": "Varke (ent. ARA)",
+        "url": "https://www.varke.fi/en/statistics/homelessness/homeless-people-2025"
+      },
+      "note": "Vuoden 2023 luku on laskettu Varken ilmoittamasta muutoksesta."
+    },
+    {
+      "id": "hoitojonot",
+      "group": "Terveys",
+      "name": "Yli 6 kk erikoissairaanhoitoa odottaneet",
+      "unit": "% jonottajista",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": false,
+      "baseline": {
+        "period": "2023M08",
+        "value": 17.2,
+        "offset": "elokuu 2023"
+      },
+      "latest": {
+        "period": "2025M11",
+        "value": 13.6
+      },
+      "series": [],
+      "source": {
+        "name": "THL (Ylen ja Tehy-lehden kautta)",
+        "url": "https://yle.fi/a/74-20200748"
+      },
+      "note": "Lähtötaso elokuu 2023 (THL, Tehy-lehden kautta), koska kesäkuun lukua ei löytynyt. Hyvinvointialueet järjestävät hoidon, joten yhteys hallitukseen on välillinen."
+    }
+  ]
+}
