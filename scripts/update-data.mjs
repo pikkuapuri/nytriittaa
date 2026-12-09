@@ -18,8 +18,12 @@ const STATFIN = [
     must: [], prefer: [/bkt/i], pick: { "sektori": /julkisyhteisöt|^S13/i } },
   { id: "konkurssit", folder: "kony", table: "13fb", start: "2022M07", rolling12: true, baselinePeriod: "2023M06",
     must: [/konkurss/i], prefer: [/vireille/i, /yhteensä/i] },
+  // Taulukossa ei ole valmista ikäryhmää 0–17, joten aste lasketaan itse ikäryhmistä 0–3 … 16–17:
+  // pienituloisten lasten määrä / kaikki lapset × 100 (sama 60 %:n raja kuin Tilastokeskuksella).
   { id: "lapsikoyhyys", folder: "tjt", table: "128j", start: "2023",
-    must: [/pienituloisuusaste/i], prefer: [], exclude: /pitkittyn/i, pick: { "ikä": /0\s*[-–]\s*17/, "sukupuoli": /yhteensä|kaikki/i } },
+    ratio: { num: /^pienituloisten henkilöiden lukumäärä/i, den: /^asuntoväestö, henkilöä/i },
+    pickAll: { "ikä": /^(0|4|8|12|16)\s*-\s*(3|7|11|15|17)$/ }, expectCount: { "ikä": 5 },
+    pick: { "sukupuoli": /yhteensä|kaikki/i } },
   { id: "pienituloiset", folder: "tjt", table: "128j", start: "2023",
     must: [/pienituloisuusaste/i], prefer: [], exclude: /pitkittyn/i, pick: { "ikä": /yhteensä|kaikki/i, "sukupuoli": /yhteensä|kaikki/i } },
 ];
@@ -57,10 +61,28 @@ function chooseMeasure(v, cfg) {
 }
 
 function chooseOther(v, cfg) {
+  const all = Object.entries(cfg.pickAll || {}).find(([name]) => v.text.toLowerCase().includes(name));
+  if (all) {
+    const vals = v.values.filter((c, j) => all[1].test(v.valueTexts[j].trim()) || all[1].test(c));
+    const want = cfg.expectCount?.[all[0]];
+    if (!vals.length || (want && vals.length !== want)) throw new Error(`muuttujasta ${v.text} löytyi ${vals.length} arvoa, odotettiin ${want ?? "vähintään 1"}`);
+    return vals;
+  }
   const rule = Object.entries(cfg.pick || {}).find(([name]) => v.text.toLowerCase().includes(name));
   const re = rule ? rule[1] : TOTAL;
   const i = v.valueTexts.findIndex((t, j) => re.test(t) || re.test(v.values[j]));
-  return v.values[i >= 0 ? i : 0];
+  // Jos säännölle ei löydy osumaa, virhe on parempi kuin hiljaa väärä luku (esim. koko väestö lasten sijaan).
+  if (i < 0 && rule) throw new Error(`muuttujasta ${v.text} ei löytynyt arvoa ${re}`);
+  return [v.values[i >= 0 ? i : 0]];
+}
+
+function chooseRatio(v, cfg) {
+  const find = (re) => {
+    const j = v.valueTexts.findIndex((t) => re.test(t.trim()) && !/pitkittyn/i.test(t));
+    if (j < 0) throw new Error(`ei arvoa ${re} muuttujassa ${v.text}`);
+    return v.values[j];
+  };
+  return [find(cfg.ratio.num), find(cfg.ratio.den)];
 }
 
 async function statfin(cfg) {
@@ -69,15 +91,32 @@ async function statfin(cfg) {
   const query = meta.variables.map((v) => {
     let values;
     if (v.time) values = v.values.filter((p) => p >= cfg.start);
-    else if (/tiedot/i.test(v.text)) values = [chooseMeasure(v, cfg)];
-    else values = [chooseOther(v, cfg)];
+    else if (/tiedot/i.test(v.text)) values = cfg.ratio ? chooseRatio(v, cfg) : [chooseMeasure(v, cfg)];
+    else values = chooseOther(v, cfg);
     return { code: v.code, selection: { filter: "item", values } };
   });
   const js = await getJson(url, { query, response: { format: "json-stat2" } });
   const timeId = js.id.find((d) => js.role?.time?.includes(d)) || js.id.find((d) => js.size[js.id.indexOf(d)] > 1);
   const idx = js.dimension[timeId].category.index;
   const periods = Object.keys(idx).sort((a, b) => idx[a] - idx[b]);
-  let series = periods.map((p, i) => [p, js.value[i]]).filter(([, v]) => v !== null);
+  let series;
+  if (cfg.ratio) {
+    // Summataan osoittaja ja nimittäjä kaikkien valittujen ryhmien yli vuosittain.
+    const ti = js.id.indexOf(timeId), ci = js.id.findIndex((d) => /content|tiedot/i.test(d));
+    const [numCode] = query.find((q) => q.code === js.id[ci]).selection.values;
+    const cIdx = js.dimension[js.id[ci]].category.index;
+    const num = {}, den = {};
+    js.value.forEach((val, flat) => {
+      let rest = flat; const coord = [];
+      for (let d = js.size.length - 1; d >= 0; d--) { coord[d] = rest % js.size[d]; rest = Math.floor(rest / js.size[d]); }
+      const p = periods[coord[ti]];
+      const bucket = coord[ci] === cIdx[numCode] ? num : den;
+      bucket[p] = val === null || bucket[p] === null ? null : (bucket[p] || 0) + val;
+    });
+    series = periods.map((p) => [p, num[p] == null || !den[p] ? null : Math.round((num[p] / den[p]) * 1000) / 10]).filter(([, v]) => v !== null);
+  } else {
+    series = periods.map((p, i) => [p, js.value[i]]).filter(([, v]) => v !== null);
+  }
   if (cfg.rolling12) {
     series = series.map(([p], i) => (i < 11 ? null : [p, series.slice(i - 11, i + 1).reduce((s, [, v]) => s + v, 0)])).filter(Boolean);
   }
