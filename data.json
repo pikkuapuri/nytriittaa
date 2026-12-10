@@ -864,6 +864,23 @@
       "note": "Vuoden 2023 luku on laskettu Varken ilmoittamasta muutoksesta."
     },
     {
+      "id": "elinajanodote",
+      "group": "Terveys",
+      "name": "Vastasyntyneen elinajanodote",
+      "unit": "vuotta",
+      "decimals": 1,
+      "worseWhen": "down",
+      "auto": true,
+      "baseline": null,
+      "latest": null,
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, kuolleet",
+        "url": "https://stat.fi/tilasto/kuol"
+      },
+      "note": "Muuttuu hitaasti ja heijastaa vuosikymmenten kehitystä, joten yksittäisen hallituskauden vaikutusta ei voi päätellä tästä luvusta."
+    },
+    {
       "id": "hoitojonot",
       "group": "Terveys",
       "name": "Yli 6 kk erikoissairaanhoitoa odottaneet",

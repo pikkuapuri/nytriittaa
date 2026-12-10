@@ -26,6 +26,8 @@ const STATFIN = [
     pick: { "sukupuoli": /yhteensä|kaikki/i } },
   { id: "pienituloiset", folder: "tjt", table: "128j", start: "2023",
     must: [/pienituloisuusaste/i], prefer: [], exclude: /pitkittyn/i, pick: { "ikä": /yhteensä|kaikki/i, "sukupuoli": /yhteensä|kaikki/i } },
+  { id: "elinajanodote", folder: "kuol", table: "12am", start: "2023",
+    must: [/elinajanodote/i], prefer: [], pick: { "sukupuoli": /yhteensä/i } },
   // Taulukossa 15au on vain vuodet 2024–, joten vuoden 2023 lähtötaso (5 972 €, Palkkarakenne 2023 -julkaisu)
   // on kirjattu data.json:iin käsin ja säilytetään (keepEarlier).
   { id: "hyvatuloraja", folder: "pra", table: "15au", start: "2023", keepEarlier: true,

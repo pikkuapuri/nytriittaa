@@ -17,6 +17,7 @@ Staattinen sivu (`index.html`) lukee luvut tiedostosta `data.json`. GitHub Actio
 | Konkurssit, 12 kk summa | StatFin, kony 13fb (automaattinen) |
 | Lapsiköyhyys, pienituloiset | StatFin, tjt 128j (automaattinen) |
 | Hyvätuloisten raja (palkkojen 9. desiili) | StatFin, pra 15au (automaattinen 2024–, vuosi 2023 käsin) |
+| Elinajanodote | StatFin, kuol 12am (automaattinen) |
 | Valtionvelka | valtionvelka.fi-etusivun teksti (automaattinen, hauras) |
 | Pitkäaikaistyöttömät, lomautetut, toimeentulotuki, asunnottomat, hoitojonot | käsin `data.json`iin |
 
