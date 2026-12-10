@@ -178,6 +178,29 @@ try {
   console.warn(`✗ valtionvelka: ${e.message}`);
 }
 
+// THL Sotkanet: vuositason indikaattorit koko maasta (alue 658 = Koko maa).
+const SOTKANET = [
+  { id: "terveyskeskus7pv", indicator: 6411, start: 2023 },
+];
+for (const cfg of SOTKANET) {
+  try {
+    const ind = byId[cfg.id];
+    const years = Array.from({ length: new Date().getFullYear() - cfg.start + 1 }, (_, k) => `years=${cfg.start + k}`).join("&");
+    const rows = await getJson(`https://sotkanet.fi/rest/1.1/json?indicator=${cfg.indicator}&${years}&genders=total`);
+    const series = rows.filter((r) => r.region === 658 && r.value != null).map((r) => [String(r.year), r.value]).sort();
+    if (!series.length) throw new Error("tyhjä aikasarja");
+    const base = series.find(([p]) => p === String(cfg.start)) || series[0];
+    ind.series = series;
+    ind.baseline = { period: base[0], value: base[1] };
+    ind.latest = { period: series.at(-1)[0], value: series.at(-1)[1] };
+    ok++;
+    console.log(`✓ ${cfg.id}: ${base[0]} ${base[1]} → ${ind.latest.period} ${ind.latest.value}`);
+  } catch (e) {
+    fail++;
+    console.warn(`✗ ${cfg.id}: ${e.message}`);
+  }
+}
+
 data.updated = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Helsinki" });
 await writeFile(DATA, JSON.stringify(data, null, 2) + "\n");
 console.log(`Valmis: ${ok} onnistui, ${fail} epäonnistui.`);

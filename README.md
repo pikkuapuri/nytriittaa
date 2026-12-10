@@ -18,6 +18,7 @@ Staattinen sivu (`index.html`) lukee luvut tiedostosta `data.json`. GitHub Actio
 | Lapsiköyhyys, pienituloiset | StatFin, tjt 128j (automaattinen) |
 | Hyvätuloisten raja (palkkojen 9. desiili) | StatFin, pra 15au (automaattinen 2024–, vuosi 2023 käsin) |
 | Elinajanodote | StatFin, kuol 12am (automaattinen) |
+| Terveyskeskuksen lääkärille yli viikon odottaneet | THL Sotkanet, indikaattori 6411 (automaattinen) |
 | Valtionvelka | valtionvelka.fi-etusivun teksti (automaattinen, hauras) |
 | Pitkäaikaistyöttömät, lomautetut, toimeentulotuki, asunnottomat, hoitojonot | käsin `data.json`iin |
 

@@ -900,6 +900,23 @@
       "note": "Muuttuu hitaasti ja heijastaa vuosikymmenten kehitystä, joten yksittäisen hallituskauden vaikutusta ei voi päätellä tästä luvusta."
     },
     {
+      "id": "terveyskeskus7pv",
+      "group": "Terveys",
+      "name": "Terveyskeskuksen lääkärille yli viikon odottaneet",
+      "unit": "% kiireettömistä käynneistä",
+      "decimals": 1,
+      "worseWhen": "up",
+      "auto": true,
+      "baseline": null,
+      "latest": null,
+      "series": [],
+      "source": {
+        "name": "THL, Sotkanet (indikaattori 6411)",
+        "url": "https://sotkanet.fi/sotkanet/fi/taulukko?indicator=s07MBAA="
+      },
+      "note": "Koko vuoden kiireettömät lääkärikäynnit, odotus hoidon tarpeen arvioinnista. Hallitus pidensi kiireettömän hoidon enimmäisajan kolmeen kuukauteen 1.1.2025 alkaen (STM)."
+    },
+    {
       "id": "hoitojonot",
       "group": "Terveys",
       "name": "Yli 6 kk erikoissairaanhoitoa odottaneet",
