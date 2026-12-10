@@ -871,9 +871,28 @@
       "decimals": 1,
       "worseWhen": "down",
       "auto": true,
-      "baseline": null,
-      "latest": null,
-      "series": [],
+      "baseline": {
+        "period": "2023",
+        "value": 81.57
+      },
+      "latest": {
+        "period": "2025",
+        "value": 82.27
+      },
+      "series": [
+        [
+          "2023",
+          81.57
+        ],
+        [
+          "2024",
+          82.2
+        ],
+        [
+          "2025",
+          82.27
+        ]
+      ],
       "source": {
         "name": "Tilastokeskus, kuolleet",
         "url": "https://stat.fi/tilasto/kuol"
