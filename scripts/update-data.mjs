@@ -26,6 +26,10 @@ const STATFIN = [
     pick: { "sukupuoli": /yhteensä|kaikki/i } },
   { id: "pienituloiset", folder: "tjt", table: "128j", start: "2023",
     must: [/pienituloisuusaste/i], prefer: [], exclude: /pitkittyn/i, pick: { "ikä": /yhteensä|kaikki/i, "sukupuoli": /yhteensä|kaikki/i } },
+  // Taulukossa 15au on vain vuodet 2024–, joten vuoden 2023 lähtötaso (5 972 €, Palkkarakenne 2023 -julkaisu)
+  // on kirjattu data.json:iin käsin ja säilytetään (keepEarlier).
+  { id: "hyvatuloraja", folder: "pra", table: "15au", start: "2023", keepEarlier: true,
+    must: [/kokonaisansion 9\.\s*desiili/i], prefer: [], pick: { "sektori": /yhteensä/i, "sukupuoli": /yhteensä/i } },
 ];
 
 const TOTAL = /^(yhteensä|kaikki|koko maa|total|sss)/i;
@@ -145,6 +149,7 @@ for (const cfg of STATFIN) {
   try {
     const series = await statfin(cfg);
     if (!series.length) throw new Error("tyhjä aikasarja");
+    if (cfg.keepEarlier) series.unshift(...(ind.series || []).filter(([p]) => p < series[0][0]));
     const basePeriod = cfg.baselinePeriod || cfg.start;
     const base = series.find(([p]) => p === basePeriod) || series[0];
     ind.series = series.filter(([p]) => p >= basePeriod);

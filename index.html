@@ -33,7 +33,7 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
 .bar .n{font-size:15px}
 .track{position:relative;height:26px;border-left:2px solid var(--ink)}
 .fill{position:absolute;top:3px;bottom:3px;left:0;background:var(--red);transition:width .8s ease}
-.fill.good{background:var(--good)}
+.fill.good{background:var(--good)}.fill.neu{background:var(--mut)}
 .bar .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar .v.na{color:var(--mut);font-weight:400;font-size:14px}
 .legend{font-size:14px;color:var(--mut);margin-top:14px}
@@ -47,7 +47,7 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
 .big small{font:600 16px Inter,sans-serif;color:var(--mut);margin-left:6px}
 .cmp{font-size:15px}
 .cmp b{font-weight:600}
-.up{color:var(--red)}.dn{color:var(--good)}
+.up{color:var(--red)}.dn{color:var(--good)}.neu{color:var(--ink)}
 .spark{height:44px;width:100%}
 .note{font-size:14px;color:var(--mut);margin:0}
 .src{font-size:13px;color:var(--mut)}
@@ -138,7 +138,8 @@ function change(x) {
   if (!x.baseline || !x.latest || x.baseline.value == null) return null;
   const b = +x.baseline.value, l = +x.latest.value;
   const pct = (l - b) / Math.abs(b) * 100;
-  const worse = x.worseWhen === "down" ? l < b : l > b;
+  // worseWhen "neutral": muutos ei ole itsessään hyvä tai huono, joten se näytetään harmaana.
+  const worse = x.worseWhen === "neutral" ? null : x.worseWhen === "down" ? l < b : l > b;
   return {b, l, pct, worse, diff: l - b};
 }
 
@@ -147,7 +148,7 @@ function spark(x) {
   if (s.length < 3) return "";
   const vals = s.map((p) => +p[1]), lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 44, pad = 4;
   const pts = vals.map((v, i) => `${(i / (vals.length - 1) * W).toFixed(1)},${(H - pad - (hi === lo ? .5 : (v - lo) / (hi - lo)) * (H - 2 * pad)).toFixed(1)}`);
-  const c = change(x), col = c && c.worse ? "var(--red)" : "var(--good)";
+  const c = change(x), col = c && c.worse === null ? "var(--mut)" : c && c.worse ? "var(--red)" : "var(--good)";
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kehitys ${esc(per(s[0][0]))} – ${esc(per(s.at(-1)[0]))}"><polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
@@ -160,7 +161,7 @@ function render(data) {
   const withC = xs.map((x) => ({x, c: change(x)}));
   const max = Math.max(10, ...withC.filter((r) => r.c).map((r) => Math.abs(r.c.pct)));
   $("#bars").innerHTML = withC.map(({x, c}) => c
-    ? `<div class="bar"><div class="n">${esc(x.name)}${x.baseline.offset ? ` <span class="tag">lähtötaso ${esc(x.baseline.offset)}</span>` : ""}</div><div class="track"><div class="fill ${c.worse ? "" : "good"}" data-w="${(Math.abs(c.pct) / max * 100).toFixed(1)}" style="width:0"></div></div><div class="v ${c.worse ? "up" : "dn"}">${c.pct > 0 ? "+" : "−"}${num(Math.abs(c.pct), 0)} %</div></div>`
+    ? `<div class="bar"><div class="n">${esc(x.name)}${x.baseline.offset ? ` <span class="tag">lähtötaso ${esc(x.baseline.offset)}</span>` : ""}</div><div class="track"><div class="fill ${c.worse === null ? "neu" : c.worse ? "" : "good"}" data-w="${(Math.abs(c.pct) / max * 100).toFixed(1)}" style="width:0"></div></div><div class="v ${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.pct > 0 ? "+" : "−"}${num(Math.abs(c.pct), 0)} %</div></div>`
     : `<div class="bar"><div class="n">${esc(x.name)}</div><div class="track" style="border-left-style:dashed"></div><div class="v na">ei lähtötasoa</div></div>`
   ).join("");
   requestAnimationFrame(() => document.querySelectorAll(".fill").forEach((f) => f.style.width = f.dataset.w + "%"));
@@ -170,7 +171,7 @@ function render(data) {
     xs.filter((x) => x.group === g).map((x) => {
       const c = change(x);
       const cmp = c
-        ? `<div class="cmp">Lähtötaso ${per(x.baseline.period)}: <b>${x.baseline.approx ? "noin " : ""}${num(c.b, x.decimals)}${unitTxt(x.unit)}</b>, muutos <b class="${c.worse ? "up" : "dn"}">${c.diff > 0 ? "+" : "−"}${num(Math.abs(c.diff), x.decimals)}${x.unit === "%" ? " %-yks." : ""}</b>${x.baseline.offset ? `<span class="tag">poikkeava lähtötaso</span>` : ""}</div>`
+        ? `<div class="cmp">Lähtötaso ${per(x.baseline.period)}: <b>${x.baseline.approx ? "noin " : ""}${num(c.b, x.decimals)}${unitTxt(x.unit)}</b>, muutos <b class="${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.diff > 0 ? "+" : "−"}${num(Math.abs(c.diff), x.decimals)}${x.unit === "%" ? " %-yks." : ""}</b>${x.baseline.offset ? `<span class="tag">poikkeava lähtötaso</span>` : ""}</div>`
         : `<div class="cmp">Lähtötaso puuttuu vielä.</div>`;
       return `<article class="card">
         <h4>${esc(x.name)}${x.auto ? "" : `<span class="tag">päivitetään käsin</span>`}</h4>

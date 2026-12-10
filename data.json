@@ -781,6 +781,34 @@
       "note": "Raja on 60 % mediaanitulosta."
     },
     {
+      "id": "hyvatuloraja",
+      "group": "Toimeentulo",
+      "name": "Hyvätuloisten raja: ylimmän 10 %:n kuukausipalkka",
+      "unit": "€/kk",
+      "decimals": 0,
+      "worseWhen": "neutral",
+      "auto": true,
+      "baseline": {
+        "period": "2023",
+        "value": 5972
+      },
+      "latest": {
+        "period": "2023",
+        "value": 5972
+      },
+      "series": [
+        [
+          "2023",
+          5972
+        ]
+      ],
+      "source": {
+        "name": "Tilastokeskus, palkkarakenne",
+        "url": "https://stat.fi/tilasto/pra"
+      },
+      "note": "Kokoaikaiset palkansaajat, kokonaisansio ennen veroja. Paras palkattu kymmenesosa ansaitsee vähintään tämän verran. Euromäärä ei ole inflaatiokorjattu, ja uusin vuosi on ennakkotieto."
+    },
+    {
       "id": "toimeentulotuki",
       "group": "Toimeentulo",
       "name": "Toimeentulotukea saaneet kotitaloudet",
