@@ -907,9 +907,28 @@
       "decimals": 1,
       "worseWhen": "up",
       "auto": true,
-      "baseline": null,
-      "latest": null,
-      "series": [],
+      "baseline": {
+        "period": "2023",
+        "value": 48.5
+      },
+      "latest": {
+        "period": "2025",
+        "value": 54.7
+      },
+      "series": [
+        [
+          "2023",
+          48.5
+        ],
+        [
+          "2024",
+          43.4
+        ],
+        [
+          "2025",
+          54.7
+        ]
+      ],
       "source": {
         "name": "THL, Sotkanet (indikaattori 6411)",
         "url": "https://sotkanet.fi/sotkanet/fi/taulukko?indicator=s07MBAA="
