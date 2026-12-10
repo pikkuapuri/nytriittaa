@@ -1,0 +1,21 @@
+name: Tutki THL
+on: { push: { branches: [tutki-thl] } }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s https://sotkanet.fi/rest/1.1/indicators -o ind.json; ls -la ind.json
+          python3 - <<'P'
+          import json,re
+          d=json.load(open('ind.json'))
+          for x in d:
+              t=x.get('title',{}).get('fi','')
+              if re.search(r'kiireett|hoitoonpää|odotusai|14 vrk|7 vrk|seitsemän',t,re.I): print(x['id'],t)
+          P
+          for i in $(python3 -c "
+          import json,re;d=json.load(open('ind.json'))
+          print(' '.join(str(x['id']) for x in d if re.search(r'kiireett.*lääkäri|lääkäri.*kiireett',x.get('title',{}).get('fi',''),re.I)))"); do
+            echo "== $i"; curl -s "https://sotkanet.fi/rest/1.1/indicators/$i" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('title',{}).get('fi'),'|',d.get('range'),'|',(d.get('description') or {}).get('fi','')[:400])"
+            curl -s "https://sotkanet.fi/rest/1.1/json?indicator=$i&years=2022&years=2023&years=2024&years=2025&years=2026&genders=total" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(r) for r in d if r.get('region') in (658,)]" ; done
+          curl -s "https://sotkanet.fi/rest/1.1/regions" | python3 -c "import json,sys;[print(r['id'],r['title']['fi'],r['category']) for r in json.load(sys.stdin) if r['category']=='MAA']"
