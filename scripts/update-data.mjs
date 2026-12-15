@@ -201,6 +201,30 @@ try {
   console.warn(`✗ reaaliansiot: ${e.message}`);
 }
 
+// Kotitalouksien reaalitulot: tulonjakotilasto tjt 11wh, käytettävissä oleva rahatulo kulutusyksikköä kohden,
+// keskiarvo koko väestöstä. Tilastokeskus ilmoittaa euromäärät uusimman tilastovuoden rahassa, joten muutokset ovat reaalisia.
+async function kotitaloustulot() {
+  const ind = byId.kotitaloustulot;
+  const base = { folder: "tjt", table: "11wh", start: "2023", prefer: [], pick: { "tulokymmenys": /^yhteensä/i } };
+  const level = await statfin({ ...base, must: [/^käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo/i] });
+  const changes = await statfin({ ...base, must: [/^vuosimuutos \(%\), käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo/i] });
+  const b = level.find(([p]) => p === "2023");
+  if (!b || !changes.length) throw new Error("vuoden 2023 luvut puuttuvat");
+  ind.series = level;
+  ind.baseline = { period: "2023", value: b[1] };
+  ind.latest = { period: level.at(-1)[0], value: level.at(-1)[1] };
+  ind.yoy = changes;
+  ind.quarter = null;
+  return `${level.map(([p, v]) => `${p} ${v} €`).join(", ")}; muutokset ${changes.map(([p, v]) => `${p} ${v}`).join(", ")}`;
+}
+try {
+  console.log(`✓ kotitaloustulot: ${await kotitaloustulot()}`);
+  ok++;
+} catch (e) {
+  fail++;
+  console.warn(`✗ kotitaloustulot: ${e.message}`);
+}
+
 try {
   const [p, v] = await valtionvelka();
   const ind = byId.valtionvelka;
@@ -241,8 +265,4 @@ await writeFile(DATA, JSON.stringify(data, null, 2) + "\n");
 console.log(`Valmis: ${ok} onnistui, ${fail} epäonnistui.`);
 if (ok === 0) process.exit(1);
 // PROBE
-for (const code of ["11wh", "14ww", "11py", "128c"]) {
-  try { const u = await tablePath("tjt", code); const m = await getJson(u); console.log("PROBE", code, m.title);
-    for (const v of m.variables) console.log("PROBE  ", v.code, "|", v.text, "|", v.valueTexts.slice(0, 40).join(" ; "), v.values.length); }
-  catch (e) { console.log("PROBE", code, e.message); }
-}
+try { const r = await statfin({ folder: "tjt", table: "11wh", start: "1995", prefer: [], pick: { "tulokymmenys": /^yhteensä/i }, must: [/^käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo/i] }); console.log("PROBE", JSON.stringify(r.slice(0,2)), JSON.stringify(r.slice(-4))); } catch (e) { console.log("PROBE", e.message); }

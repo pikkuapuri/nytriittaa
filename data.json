@@ -881,6 +881,33 @@
       "barName": "Palkansaajien reaaliansiot (muutos vuoden 2023 tasosta)"
     },
     {
+      "id": "kotitaloustulot",
+      "group": "Toimeentulo",
+      "name": "Kotitalouksien reaalitulot, vuosimuutos",
+      "unit": "€/v",
+      "decimals": 0,
+      "worseWhen": "down",
+      "auto": true,
+      "display": "yoy",
+      "barName": "Kotitalouksien reaalitulot (muutos vuoden 2023 tasosta)",
+      "baseline": {
+        "period": "2023",
+        "value": null
+      },
+      "latest": {
+        "period": null,
+        "value": null
+      },
+      "series": [],
+      "yoy": [],
+      "quarter": null,
+      "source": {
+        "name": "Tilastokeskus, tulonjakotilasto",
+        "url": "https://stat.fi/tilasto/tjt"
+      },
+      "note": "Käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo. Sisältää palkat, yrittäjä- ja pääomatulot sekä etuudet, kun verot on vähennetty. Hintojen nousu on otettu huomioon. Tilasto ilmestyy noin vuoden viiveellä."
+    },
+    {
       "id": "toimeentulotuki",
       "group": "Toimeentulo",
       "name": "Toimeentulotukea saaneet kotitaloudet",
