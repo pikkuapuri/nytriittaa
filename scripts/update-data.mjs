@@ -166,6 +166,41 @@ for (const cfg of STATFIN) {
   }
 }
 
+// Reaaliansiot: reaaliansioindeksi (ati), vuositaso 14un ja neljännesvuodet 14um, kaikki sektorit.
+// Vuosimuutokset lasketaan indeksistä. series = indeksin taso, jotta muutos lähtötasosta 2023 näkyy palkkikaaviossa.
+async function reaaliansiot() {
+  const ind = byId.reaaliansiot;
+  const base = { folder: "ati", must: [/reaaliansio/i], prefer: [/indeksi/i], exclude: /muutos|paino|lukum/i,
+    pick: { "sektori": /yhteensä|kaikki/i } };
+  const yearly = await statfin({ ...base, table: "14un", start: "2022" });
+  const yoy = (a, b) => Math.round((a / b - 1) * 1000) / 10;
+  const changes = yearly.slice(1).map(([p, v], i) => [p, yoy(v, yearly[i][1])]).filter(([p]) => p >= "2023");
+  if (!changes.length) throw new Error("ei vuosimuutoksia");
+  ind.yoy = changes;
+  const b = yearly.find(([p]) => p === "2023");
+  if (!b) throw new Error("vuoden 2023 indeksi puuttuu");
+  ind.series = yearly.filter(([p]) => p >= "2023");
+  ind.baseline = { period: "2023", value: b[1] };
+  ind.latest = { period: yearly.at(-1)[0], value: yearly.at(-1)[1] };
+  // Uusin neljännes verrattuna vuotta aiempaan, jos se on uudempi kuin viimeisin kokonainen vuosi.
+  try {
+    const q = await statfin({ ...base, table: "14um", start: "2022Q1" });
+    const [lp, lv] = q.at(-1);
+    const prev = q.find(([p]) => p === `${+lp.slice(0, 4) - 1}${lp.slice(4)}`);
+    ind.quarter = prev && lp.slice(0, 4) > ind.latest.period ? { period: lp, yoy: yoy(lv, prev[1]) } : null;
+  } catch (e) {
+    console.warn(`  (reaaliansiot, neljännes: ${e.message})`);
+  }
+  return `${changes.map(([p, v]) => `${p} ${v}`).join(", ")}${ind.quarter ? `; ${ind.quarter.period} ${ind.quarter.yoy}` : ""}`;
+}
+try {
+  console.log(`✓ reaaliansiot: ${await reaaliansiot()}`);
+  ok++;
+} catch (e) {
+  fail++;
+  console.warn(`✗ reaaliansiot: ${e.message}`);
+}
+
 try {
   const [p, v] = await valtionvelka();
   const ind = byId.valtionvelka;

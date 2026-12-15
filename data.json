@@ -817,6 +817,33 @@
       "note": "Kokoaikaiset palkansaajat, kokonaisansio ennen veroja. Paras palkattu kymmenesosa ansaitsee vähintään tämän verran. Euromäärä ei ole inflaatiokorjattu, ja uusin vuosi on ennakkotieto."
     },
     {
+      "id": "reaaliansiot",
+      "group": "Toimeentulo",
+      "name": "Palkansaajien reaaliansiot, vuosimuutos",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "down",
+      "auto": true,
+      "display": "yoy",
+      "baseline": {
+        "period": "2023",
+        "value": null
+      },
+      "latest": {
+        "period": null,
+        "value": null
+      },
+      "series": [],
+      "yoy": [],
+      "quarter": null,
+      "source": {
+        "name": "Tilastokeskus, ansiotasoindeksi (reaaliansioindeksi)",
+        "url": "https://stat.fi/tilasto/ati"
+      },
+      "note": "Palkkojen ostovoima: ansiotason muutos, josta on poistettu kuluttajahintojen nousu. Ei sisällä etuuksia eikä verotuksen muutoksia.",
+      "barName": "Palkansaajien reaaliansiot (taso)"
+    },
+    {
       "id": "toimeentulotuki",
       "group": "Toimeentulo",
       "name": "Toimeentulotukea saaneet kotitaloudet",
