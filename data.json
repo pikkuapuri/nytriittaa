@@ -878,7 +878,7 @@
         "url": "https://stat.fi/tilasto/ati"
       },
       "note": "Palkkojen ostovoima: ansiotason muutos, josta on poistettu kuluttajahintojen nousu. Ei sisällä etuuksia eikä verotuksen muutoksia.",
-      "barName": "Palkansaajien reaaliansiot (taso)"
+      "barName": "Palkansaajien reaaliansiot (muutos vuoden 2023 tasosta)"
     },
     {
       "id": "toimeentulotuki",
