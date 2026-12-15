@@ -78,7 +78,7 @@ function chooseOther(v, cfg) {
   const re = rule ? rule[1] : TOTAL;
   const i = v.valueTexts.findIndex((t, j) => re.test(t) || re.test(v.values[j]));
   // Jos säännölle ei löydy osumaa, virhe on parempi kuin hiljaa väärä luku (esim. koko väestö lasten sijaan).
-  if (i < 0 && rule) throw new Error(`muuttujasta ${v.text} ei löytynyt arvoa ${re}`);
+  if (i < 0 && rule) throw new Error(`muuttujasta ${v.text} ei löytynyt arvoa ${re}: ${v.valueTexts.join(" | ")}`);
   return [v.values[i >= 0 ? i : 0]];
 }
 
