@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: DEBUG_PX=1 node scripts/update-data.mjs
+      - run: node scripts/update-data.mjs
       - name: Tallenna muutokset
         run: |
           if git diff --quiet -- data.json; then echo "Ei muutoksia"; exit 0; fi
