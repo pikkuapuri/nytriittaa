@@ -39,9 +39,13 @@ const STATFIN = [
 const TOTAL = /^(yhteensä|kaikki|koko maa|total|sss)/i;
 
 async function getJson(url, body) {
-  const res = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res.json();
+  // PxWeb rajoittaa kyselyitä (429), joten odotetaan ja yritetään uudelleen.
+  for (let tries = 0; ; tries++) {
+    const res = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
+    if (res.status === 429 && tries < 3) { await new Promise((r) => setTimeout(r, 11000)); continue; }
+    if (!res.ok) throw new Error(`${res.status} ${url}`);
+    return res.json();
+  }
 }
 
 const tableCache = new Map();
@@ -82,6 +86,7 @@ function chooseOther(v, cfg) {
   const i = v.valueTexts.findIndex((t, j) => re.test(t) || re.test(v.values[j]));
   // Jos säännölle ei löydy osumaa, virhe on parempi kuin hiljaa väärä luku (esim. koko väestö lasten sijaan).
   if (i < 0 && rule) throw new Error(`muuttujasta ${v.text} ei löytynyt arvoa ${re}: ${v.valueTexts.join(" | ")}`);
+  if (process.env.DEBUG_PX) console.log(`  [${cfg.table}] ${v.text}: ${v.valueTexts[i >= 0 ? i : 0]}`);
   return [v.values[i >= 0 ? i : 0]];
 }
 
@@ -228,23 +233,23 @@ try {
   console.warn(`✗ kotitaloustulot: ${e.message}`);
 }
 
-// Asuntojen hinnat: kuukausitaulukko 15iq alkaa vasta 2025M01, joten lähtötaso on vuoden 2023 keskiarvo
-// vuositaulukosta 13mq. Molempien indeksien perusvuosi on 2025=100, mikä tarkistetaan tekstistä.
+// Asuntojen hinnat: kuukausitaulukko 15iq (2025=100) alkaa vasta 2025M01. Lähtötaso on vuoden 2023 keskiarvo
+// vuositaulukosta 13mq (2020=100), muunnettuna samaan perusvuoteen: 100 × indeksi 2023 / indeksi 2025.
 async function asuntohinnat() {
   const ind = byId.asuntohinnat;
-  const base = { folder: "ashi", must: [/indeksi/i], prefer: [/2025\s*=\s*100/], exclude: /muutos|lukum|neliö|kauppa|kpl/i,
-    pick: { "alue": /^koko maa/i } };
+  const base = { folder: "ashi", must: [/indeksi/i], prefer: [], exclude: /muutos|lukum|neliö|kauppa|kpl/i,
+    pick: { "alue": /^koko maa/i, "talotyyppi": /yhteensä/i, "huoneluku": /yhteensä/i } };
   const yearly = await statfin({ ...base, table: "13mq", start: "2023" });
   const monthly = await statfin({ ...base, table: "15iq", start: "2025M01" });
-  const b = yearly.find(([p]) => p === "2023");
-  if (!b || !monthly.length) throw new Error("vuoden 2023 tai kuukausien luvut puuttuvat");
-  const y25 = yearly.find(([p]) => p === "2025");
-  if (y25 && Math.abs(y25[1] - 100) > 1) throw new Error(`vuositaulukon perusvuosi ei ole 2025 (2025 = ${y25[1]})`);
+  const y = Object.fromEntries(yearly);
+  if (!y["2023"] || !y["2025"] || !monthly.length) throw new Error("vuosien 2023 ja 2025 tai kuukausien luvut puuttuvat");
+  const r = (v) => Math.round(v * 10) / 10;
+  const series = yearly.map(([p, v]) => [p, r((100 * v) / y["2025"])]);
   const last = monthly.at(-1);
-  ind.series = yearly.concat([last]);
-  ind.baseline = { period: "2023", value: b[1], offset: "vuosi 2023" };
+  ind.series = series.concat([last]);
+  ind.baseline = { period: "2023", value: series.find(([p]) => p === "2023")[1], offset: "vuosi 2023" };
   ind.latest = { period: last[0], value: last[1] };
-  return `${yearly.map(([p, v]) => `${p} ${v}`).join(", ")} → ${last[0]} ${last[1]}`;
+  return `${series.map(([p, v]) => `${p} ${v}`).join(", ")} → ${last[0]} ${last[1]}`;
 }
 try {
   console.log(`✓ asuntohinnat: ${await asuntohinnat()}`);
