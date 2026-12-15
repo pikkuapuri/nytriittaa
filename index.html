@@ -196,7 +196,7 @@ function render(data) {
       const c = change(x);
       if (x.display === "yoy") return yoyCard(x, c);
       const cmp = c
-        ? `<div class="cmp">Lähtötaso ${per(x.baseline.period)}: <b>${x.baseline.approx ? "noin " : ""}${num(c.b, x.decimals)}${unitTxt(x.unit)}</b>, muutos <b class="${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.diff > 0 ? "+" : "−"}${num(Math.abs(c.diff), x.decimals)}${x.unit === "%" ? " %-yks." : ""}</b>${x.baseline.offset ? `<span class="tag">poikkeava lähtötaso</span>` : ""}</div>`
+        ? `<div class="cmp">Lähtötaso ${per(x.baseline.period)}: <b>${x.baseline.approx ? "noin " : ""}${num(c.b, x.decimals)}${unitTxt(x.unit)}</b>, muutos <b class="${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.diff > 0 ? "+" : "−"}${num(Math.abs(c.diff), x.decimals)}${x.unit === "%" ? " %-yks." : x.unit === "indeksi" ? " pistettä" : ""}</b>${x.baseline.offset ? `<span class="tag">poikkeava lähtötaso</span>` : ""}</div>`
         : `<div class="cmp">Lähtötaso puuttuu vielä.</div>`;
       const years = x.showYears && (x.series || []).length > 1 ? `<div class="cmp">Vuosittain: ${x.series.map(([p, v]) => `${esc(per(p))} <b>${num(v, x.decimals)}${unitTxt(x.unit)}</b>`).join(" · ")}</div>` : "";
       return `<article class="card">
