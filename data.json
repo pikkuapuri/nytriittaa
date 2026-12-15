@@ -892,14 +892,40 @@
       "barName": "Kotitalouksien reaalitulot (muutos vuoden 2023 tasosta)",
       "baseline": {
         "period": "2023",
-        "value": null
+        "value": 33918
       },
       "latest": {
-        "period": null,
-        "value": null
+        "period": "2025",
+        "value": 35068
       },
-      "series": [],
-      "yoy": [],
+      "series": [
+        [
+          "2023",
+          33918
+        ],
+        [
+          "2024",
+          34692
+        ],
+        [
+          "2025",
+          35068
+        ]
+      ],
+      "yoy": [
+        [
+          "2023",
+          -3.1
+        ],
+        [
+          "2024",
+          2.3
+        ],
+        [
+          "2025",
+          1.1
+        ]
+      ],
       "quarter": null,
       "source": {
         "name": "Tilastokeskus, tulonjakotilasto",
