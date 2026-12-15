@@ -240,3 +240,9 @@ data.updated = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Helsin
 await writeFile(DATA, JSON.stringify(data, null, 2) + "\n");
 console.log(`Valmis: ${ok} onnistui, ${fail} epäonnistui.`);
 if (ok === 0) process.exit(1);
+// PROBE
+for (const code of ["11wh", "14ww", "11py", "128c"]) {
+  try { const u = await tablePath("tjt", code); const m = await getJson(u); console.log("PROBE", code, m.title);
+    for (const v of m.variables) console.log("PROBE  ", v.code, "|", v.text, "|", v.valueTexts.slice(0, 40).join(" ; "), v.values.length); }
+  catch (e) { console.log("PROBE", code, e.message); }
+}
