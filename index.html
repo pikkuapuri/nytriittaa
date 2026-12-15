@@ -52,6 +52,11 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
 .note{font-size:14px;color:var(--mut);margin:0}
 .src{font-size:13px;color:var(--mut)}
 .tag{font-size:13px;color:var(--mut);border:1px solid var(--line);padding:1px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.dec{list-style:none;padding:0;margin:0;display:grid}
+.dec li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dec time{font-weight:600;font-variant-numeric:tabular-nums}
+.dec h4{margin:0 0 4px;font-size:16px;font-weight:600}
+@media(max-width:600px){.dec li{grid-template-columns:1fr}}
 .foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .err{background:light-dark(#fff3f2,#2a1210);border:1px solid var(--red);padding:14px;margin-top:20px}
 .fb{border-top:2px solid var(--ink)}
@@ -89,6 +94,7 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
   <div class="bars" id="bars"></div>
   <div class="legend"><i style="background:var(--red);margin-left:0"></i>huonontunut<i style="background:var(--good)"></i>parantunut</div>
   <div id="groups"></div>
+  <div id="decisions"></div>
 </div></section>
 <section class="band fb" id="ehdotukset"><div class="wrap">
   <h2>Ehdotuksia ja parannuksia</h2>
@@ -202,6 +208,14 @@ function render(data) {
         <div class="src">Lähde: <a href="${esc(x.source?.url)}">${esc(x.source?.name)}</a></div>
       </article>`;
     }).join("")}</div></div>`).join("");
+
+  // Hallituksen päätöksiä: käsin ylläpidetty lista data.json:n decisions-kentässä, vanhin ensin.
+  const ds = (data.decisions || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  $("#decisions").innerHTML = ds.length ? `<div class="group"><h3>Hallituksen päätöksiä</h3>
+    <p class="lead" style="margin-top:12px">Muutoksia, joista ei ole omaa tilastomittaria. Päivämäärä on voimaantulopäivä.</p>
+    <ul class="dec">${ds.map((d) => `<li><time datetime="${esc(d.date)}">${esc(new Date(d.date + "T12:00:00").toLocaleDateString("fi-FI"))}</time><div>
+      <h4>${esc(d.title)}</h4>${d.text ? `<p class="note">${esc(d.text)}</p>` : ""}
+      <div class="src">Lähde: <a href="${esc(d.source?.url)}">${esc(d.source?.name)}</a></div></div></li>`).join("")}</ul></div>` : "";
 }
 
 fetch("data.json", {cache: "no-cache"})

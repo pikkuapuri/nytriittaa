@@ -16,6 +16,10 @@ const STATFIN = [
     must: [/työllisyysaste/i, /trendi/i], prefer: [/20\s*[-–]\s*64/] },
   { id: "velkasuhde", folder: "jyev", table: "12sy", start: "2023Q2",
     must: [], prefer: [/bkt/i], pick: { "sektori": /julkisyhteisöt|^S13/i } },
+  // Vanhojen osakeasuntojen hintaindeksi (2025=100), koko maa, kaikki talotyypit, kuukausittain.
+  { id: "asuntohinnat", folder: "ashi", table: "15iq", start: "2023M06",
+    must: [/indeksi/i], prefer: [/2025\s*=\s*100/], exclude: /muutos|lukum|neliö|kauppa/i,
+    pick: { "alue": /^koko maa/i } },
   { id: "konkurssit", folder: "kony", table: "13fb", start: "2022M07", rolling12: true, baselinePeriod: "2023M06",
     must: [/konkurss/i], prefer: [/vireille/i, /yhteensä/i] },
   // Taulukossa ei ole valmista ikäryhmää 0–17, joten aste lasketaan itse ikäryhmistä 0–3 … 16–17:
