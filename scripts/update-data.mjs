@@ -171,7 +171,7 @@ for (const cfg of STATFIN) {
 async function reaaliansiot() {
   const ind = byId.reaaliansiot;
   const base = { folder: "ati", must: [/reaaliansio/i], prefer: [/indeksi/i], exclude: /muutos|paino|lukum/i,
-    pick: { "sektori": /yhteensä|kaikki/i } };
+    pick: { "sektori": /^koko kansantalous/i } };
   const yearly = await statfin({ ...base, table: "14un", start: "2022" });
   const yoy = (a, b) => Math.round((a / b - 1) * 1000) / 10;
   const changes = yearly.slice(1).map(([p, v], i) => [p, yoy(v, yearly[i][1])]).filter(([p]) => p >= "2023");
