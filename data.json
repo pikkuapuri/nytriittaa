@@ -835,15 +835,44 @@
       "display": "yoy",
       "baseline": {
         "period": "2023",
-        "value": null
+        "value": 97.1
       },
       "latest": {
-        "period": null,
-        "value": null
+        "period": "2025",
+        "value": 101.5
       },
-      "series": [],
-      "yoy": [],
-      "quarter": null,
+      "series": [
+        [
+          "2023",
+          97.1
+        ],
+        [
+          "2024",
+          98.9
+        ],
+        [
+          "2025",
+          101.5
+        ]
+      ],
+      "yoy": [
+        [
+          "2023",
+          -2
+        ],
+        [
+          "2024",
+          1.9
+        ],
+        [
+          "2025",
+          2.6
+        ]
+      ],
+      "quarter": {
+        "period": "2026Q3",
+        "yoy": 1.2
+      },
       "source": {
         "name": "Tilastokeskus, ansiotasoindeksi (reaaliansioindeksi)",
         "url": "https://stat.fi/tilasto/ati"
