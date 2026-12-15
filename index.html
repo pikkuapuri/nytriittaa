@@ -164,7 +164,7 @@ function yoyCard(x, c) {
         <h4>${esc(x.name)}</h4>
         <div class="big">${last ? `${sgn(last[1], 1)} %` : "–"}</div>
         <div class="src">${last ? `vuonna ${esc(last[0])} edellisestä vuodesta` : ""}</div>
-        ${list}${q}${tot}${spark(x)}
+        ${list}${q}${tot}${x.unit !== "%" && x.latest?.value != null ? `<div class="cmp">Taso ${esc(per(x.latest.period))}: <b>${num(x.latest.value, x.decimals)} ${esc(x.unit)}</b> (vuoden ${esc(x.latest.period)} rahassa)</div>` : ""}${spark(x)}
         ${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
         <div class="src">Lähde: <a href="${esc(x.source?.url)}">${esc(x.source?.name)}</a></div>
       </article>`;

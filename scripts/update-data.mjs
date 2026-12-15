@@ -264,5 +264,3 @@ data.updated = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Helsin
 await writeFile(DATA, JSON.stringify(data, null, 2) + "\n");
 console.log(`Valmis: ${ok} onnistui, ${fail} epäonnistui.`);
 if (ok === 0) process.exit(1);
-// PROBE
-try { const r = await statfin({ folder: "tjt", table: "11wh", start: "1995", prefer: [], pick: { "tulokymmenys": /^yhteensä/i }, must: [/^käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo/i] }); console.log("PROBE", JSON.stringify(r.slice(0,2)), JSON.stringify(r.slice(-4))); } catch (e) { console.log("PROBE", e.message); }

@@ -884,7 +884,7 @@
       "id": "kotitaloustulot",
       "group": "Toimeentulo",
       "name": "Kotitalouksien reaalitulot, vuosimuutos",
-      "unit": "€/v",
+      "unit": "€/v per kulutusyksikkö",
       "decimals": 0,
       "worseWhen": "down",
       "auto": true,
