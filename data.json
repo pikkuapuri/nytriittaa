@@ -800,13 +800,26 @@
       "showYears": true,
       "baseline": {
         "period": "2023",
-        "value": null
+        "value": 736806
       },
       "latest": {
-        "period": null,
-        "value": null
+        "period": "2025",
+        "value": 836648
       },
-      "series": [],
+      "series": [
+        [
+          "2023",
+          736806
+        ],
+        [
+          "2024",
+          782338
+        ],
+        [
+          "2025",
+          836648
+        ]
+      ],
       "source": {
         "name": "Tilastokeskus, tulonjakotilasto",
         "url": "https://stat.fi/julkaisu/cmin81ch45kp507vzolnh5sky"
