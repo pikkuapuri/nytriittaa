@@ -786,7 +786,32 @@
         "name": "Tilastokeskus, tulonjakotilasto",
         "url": "https://stat.fi/julkaisu/cmin81ch45kp507vzolnh5sky"
       },
-      "note": "Raja on 60 % mediaanitulosta."
+      "note": "Raja on 60 % mediaanitulosta.",
+      "showYears": true
+    },
+    {
+      "id": "pienituloisetlkm",
+      "group": "Toimeentulo",
+      "name": "Pienituloisten määrä",
+      "unit": "hlö",
+      "decimals": 0,
+      "worseWhen": "up",
+      "auto": true,
+      "showYears": true,
+      "baseline": {
+        "period": "2023",
+        "value": null
+      },
+      "latest": {
+        "period": null,
+        "value": null
+      },
+      "series": [],
+      "source": {
+        "name": "Tilastokeskus, tulonjakotilasto",
+        "url": "https://stat.fi/julkaisu/cmin81ch45kp507vzolnh5sky"
+      },
+      "note": "Henkilöt, joiden kotitalouden tulot ovat alle 60 % koko väestön mediaanitulosta. Vuonna 2025 osuus oli korkein vuodesta 1995 (Tilastokeskus, Yle 2026)."
     },
     {
       "id": "hyvatuloraja",

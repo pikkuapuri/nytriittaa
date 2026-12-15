@@ -15,7 +15,7 @@ Staattinen sivu (`index.html`) lukee luvut tiedostosta `data.json`. GitHub Actio
 | Työttömyysaste, työllisyysaste | StatFin, tyti 135z (automaattinen) |
 | Julkinen velka / BKT | StatFin, jyev 12sy (automaattinen) |
 | Konkurssit, 12 kk summa | StatFin, kony 13fb (automaattinen) |
-| Lapsiköyhyys, pienituloiset | StatFin, tjt 128j (automaattinen) |
+| Lapsiköyhyys, pienituloisten osuus ja määrä | StatFin, tjt 128j (automaattinen) |
 | Hyvätuloisten raja (palkkojen 9. desiili) | StatFin, pra 15au (automaattinen 2024–, vuosi 2023 käsin) |
 | Elinajanodote | StatFin, kuol 12am (automaattinen) |
 | Palkansaajien reaaliansiot, vuosimuutos | StatFin, ati 14un (vuodet) ja 14um (uusin neljännes) (automaattinen) |
