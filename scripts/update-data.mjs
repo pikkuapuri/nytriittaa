@@ -42,7 +42,7 @@ async function getJson(url, body) {
   // PxWeb rajoittaa kyselyitä (429), joten odotetaan ja yritetään uudelleen.
   for (let tries = 0; ; tries++) {
     const res = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
-    if (res.status === 429 && tries < 3) { await new Promise((r) => setTimeout(r, 11000)); continue; }
+    if (res.status === 429 && tries < 3) { await new Promise((r) => setTimeout(r, 15000 * (tries + 1))); continue; }
     if (!res.ok) throw new Error(`${res.status} ${url}`);
     return res.json();
   }
@@ -154,6 +154,16 @@ const data = JSON.parse(await readFile(DATA, "utf8"));
 const byId = Object.fromEntries(data.indicators.map((x) => [x.id, x]));
 let ok = 0, fail = 0;
 
+// Ajetaan ensin, koska PxWeb rajoittaa kyselyitä ja 15iq on herkkä 429-virheelle.
+try {
+  console.log(`✓ asuntohinnat: ${await asuntohinnat()}`);
+  ok++;
+} catch (e) {
+  fail++;
+  console.warn(`✗ asuntohinnat: ${e.message}`);
+}
+
+
 for (const cfg of STATFIN) {
   const ind = byId[cfg.id];
   try {
@@ -251,14 +261,6 @@ async function asuntohinnat() {
   ind.latest = { period: last[0], value: last[1] };
   return `${series.map(([p, v]) => `${p} ${v}`).join(", ")} → ${last[0]} ${last[1]}`;
 }
-try {
-  console.log(`✓ asuntohinnat: ${await asuntohinnat()}`);
-  ok++;
-} catch (e) {
-  fail++;
-  console.warn(`✗ asuntohinnat: ${e.message}`);
-}
-
 try {
   const [p, v] = await valtionvelka();
   const ind = byId.valtionvelka;
