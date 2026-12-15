@@ -152,6 +152,24 @@ function spark(x) {
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kehitys ${esc(per(s[0][0]))} – ${esc(per(s.at(-1)[0]))}"><polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
+// Vuosimuutosmittari (reaaliansiot): iso luku = uusin vuosimuutos, alla jokainen vuosi lähtötasosta alkaen.
+const sgn = (v, d) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${num(Math.abs(v), d)}`;
+const yc = (x, v) => v === 0 ? "neu" : (x.worseWhen === "down" ? v < 0 : v > 0) ? "up" : "dn";
+function yoyCard(x, c) {
+  const ys = x.yoy || [], last = ys.at(-1);
+  const list = ys.length ? `<div class="cmp">Vuosimuutokset: ${ys.map(([p, v]) => `${esc(p)} <b class="${yc(x, v)}">${sgn(v, 1)} %</b>`).join(" · ")}</div>` : `<div class="cmp">Luvut puuttuvat vielä.</div>`;
+  const q = x.quarter ? `<div class="cmp">Uusin neljännes (${esc(per(x.quarter.period))}): <b class="${yc(x, x.quarter.yoy)}">${sgn(x.quarter.yoy, 1)} %</b> vuotta aiemmasta</div>` : "";
+  const tot = c && x.latest.period !== x.baseline.period ? `<div class="cmp">Yhteensä vuoden ${esc(x.baseline.period)} tasosta: <b class="${c.worse ? "up" : "dn"}">${sgn(c.pct, 1)} %</b></div>` : "";
+  return `<article class="card">
+        <h4>${esc(x.name)}</h4>
+        <div class="big">${last ? `${sgn(last[1], 1)} %` : "–"}</div>
+        <div class="src">${last ? `vuonna ${esc(last[0])} edellisestä vuodesta` : ""}</div>
+        ${list}${q}${tot}${x.unit !== "%" && x.latest?.value != null ? `<div class="cmp">Taso ${esc(per(x.latest.period))}: <b>${num(x.latest.value, x.decimals)} ${esc(x.unit)}</b> (vuoden ${esc(x.latest.period)} rahassa)</div>` : ""}${spark(x)}
+        ${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
+        <div class="src">Lähde: <a href="${esc(x.source?.url)}">${esc(x.source?.name)}</a></div>
+      </article>`;
+}
+
 function render(data) {
   const xs = data.indicators || [];
   $("#updated").textContent = `Päivitetty ${new Date(data.updated + "T12:00:00").toLocaleDateString("fi-FI")}. Lähtötaso: kesäkuu 2023 tai vuosi 2023.`;
@@ -161,7 +179,7 @@ function render(data) {
   const withC = xs.map((x) => ({x, c: change(x)}));
   const max = Math.max(10, ...withC.filter((r) => r.c).map((r) => Math.abs(r.c.pct)));
   $("#bars").innerHTML = withC.map(({x, c}) => c
-    ? `<div class="bar"><div class="n">${esc(x.name)}${x.baseline.offset ? ` <span class="tag">lähtötaso ${esc(x.baseline.offset)}</span>` : ""}</div><div class="track"><div class="fill ${c.worse === null ? "neu" : c.worse ? "" : "good"}" data-w="${(Math.abs(c.pct) / max * 100).toFixed(1)}" style="width:0"></div></div><div class="v ${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.pct > 0 ? "+" : "−"}${num(Math.abs(c.pct), 0)} %</div></div>`
+    ? `<div class="bar"><div class="n">${esc(x.barName || x.name)}${x.baseline.offset ? ` <span class="tag">lähtötaso ${esc(x.baseline.offset)}</span>` : ""}</div><div class="track"><div class="fill ${c.worse === null ? "neu" : c.worse ? "" : "good"}" data-w="${(Math.abs(c.pct) / max * 100).toFixed(1)}" style="width:0"></div></div><div class="v ${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.pct > 0 ? "+" : "−"}${num(Math.abs(c.pct), 0)} %</div></div>`
     : `<div class="bar"><div class="n">${esc(x.name)}</div><div class="track" style="border-left-style:dashed"></div><div class="v na">ei lähtötasoa</div></div>`
   ).join("");
   requestAnimationFrame(() => document.querySelectorAll(".fill").forEach((f) => f.style.width = f.dataset.w + "%"));
@@ -170,6 +188,7 @@ function render(data) {
   $("#groups").innerHTML = groups.map((g) => `<div class="group"><h3>${esc(g)}</h3><div class="cards">${
     xs.filter((x) => x.group === g).map((x) => {
       const c = change(x);
+      if (x.display === "yoy") return yoyCard(x, c);
       const cmp = c
         ? `<div class="cmp">Lähtötaso ${per(x.baseline.period)}: <b>${x.baseline.approx ? "noin " : ""}${num(c.b, x.decimals)}${unitTxt(x.unit)}</b>, muutos <b class="${c.worse === null ? "neu" : c.worse ? "up" : "dn"}">${c.diff > 0 ? "+" : "−"}${num(Math.abs(c.diff), x.decimals)}${x.unit === "%" ? " %-yks." : ""}</b>${x.baseline.offset ? `<span class="tag">poikkeava lähtötaso</span>` : ""}</div>`
         : `<div class="cmp">Lähtötaso puuttuu vielä.</div>`;

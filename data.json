@@ -729,8 +729,8 @@
         "value": 12.2
       },
       "latest": {
-        "period": "2024",
-        "value": 13.8
+        "period": "2025",
+        "value": 15.1
       },
       "series": [
         [
@@ -740,6 +740,10 @@
         [
           "2024",
           13.8
+        ],
+        [
+          "2025",
+          15.1
         ]
       ],
       "source": {
@@ -761,8 +765,8 @@
         "value": 13.4
       },
       "latest": {
-        "period": "2024",
-        "value": 14.2
+        "period": "2025",
+        "value": 15.2
       },
       "series": [
         [
@@ -772,6 +776,10 @@
         [
           "2024",
           14.2
+        ],
+        [
+          "2025",
+          15.2
         ]
       ],
       "source": {
@@ -815,6 +823,115 @@
         "url": "https://stat.fi/tilasto/pra"
       },
       "note": "Kokoaikaiset palkansaajat, kokonaisansio ennen veroja. Paras palkattu kymmenesosa ansaitsee vähintään tämän verran. Euromäärä ei ole inflaatiokorjattu, ja uusin vuosi on ennakkotieto."
+    },
+    {
+      "id": "reaaliansiot",
+      "group": "Toimeentulo",
+      "name": "Palkansaajien reaaliansiot, vuosimuutos",
+      "unit": "%",
+      "decimals": 1,
+      "worseWhen": "down",
+      "auto": true,
+      "display": "yoy",
+      "baseline": {
+        "period": "2023",
+        "value": 97.1
+      },
+      "latest": {
+        "period": "2025",
+        "value": 101.5
+      },
+      "series": [
+        [
+          "2023",
+          97.1
+        ],
+        [
+          "2024",
+          98.9
+        ],
+        [
+          "2025",
+          101.5
+        ]
+      ],
+      "yoy": [
+        [
+          "2023",
+          -2
+        ],
+        [
+          "2024",
+          1.9
+        ],
+        [
+          "2025",
+          2.6
+        ]
+      ],
+      "quarter": {
+        "period": "2026Q3",
+        "yoy": 1.2
+      },
+      "source": {
+        "name": "Tilastokeskus, ansiotasoindeksi (reaaliansioindeksi)",
+        "url": "https://stat.fi/tilasto/ati"
+      },
+      "note": "Palkkojen ostovoima: ansiotason muutos, josta on poistettu kuluttajahintojen nousu. Ei sisällä etuuksia eikä verotuksen muutoksia.",
+      "barName": "Palkansaajien reaaliansiot (muutos vuoden 2023 tasosta)"
+    },
+    {
+      "id": "kotitaloustulot",
+      "group": "Toimeentulo",
+      "name": "Kotitalouksien reaalitulot, vuosimuutos",
+      "unit": "€/v per kulutusyksikkö",
+      "decimals": 0,
+      "worseWhen": "down",
+      "auto": true,
+      "display": "yoy",
+      "barName": "Kotitalouksien reaalitulot (muutos vuoden 2023 tasosta)",
+      "baseline": {
+        "period": "2023",
+        "value": 33918
+      },
+      "latest": {
+        "period": "2025",
+        "value": 35068
+      },
+      "series": [
+        [
+          "2023",
+          33918
+        ],
+        [
+          "2024",
+          34692
+        ],
+        [
+          "2025",
+          35068
+        ]
+      ],
+      "yoy": [
+        [
+          "2023",
+          -3.1
+        ],
+        [
+          "2024",
+          2.3
+        ],
+        [
+          "2025",
+          1.1
+        ]
+      ],
+      "quarter": null,
+      "source": {
+        "name": "Tilastokeskus, tulonjakotilasto",
+        "url": "https://stat.fi/tilasto/tjt"
+      },
+      "note": "Käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo. Sisältää palkat, yrittäjä- ja pääomatulot sekä etuudet, kun verot on vähennetty. Hintojen nousu on otettu huomioon. Tilasto ilmestyy noin vuoden viiveellä."
     },
     {
       "id": "toimeentulotuki",
