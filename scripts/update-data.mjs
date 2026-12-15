@@ -16,10 +16,6 @@ const STATFIN = [
     must: [/työllisyysaste/i, /trendi/i], prefer: [/20\s*[-–]\s*64/] },
   { id: "velkasuhde", folder: "jyev", table: "12sy", start: "2023Q2",
     must: [], prefer: [/bkt/i], pick: { "sektori": /julkisyhteisöt|^S13/i } },
-  // Vanhojen osakeasuntojen hintaindeksi (2025=100), koko maa, kaikki talotyypit, kuukausittain.
-  { id: "asuntohinnat", folder: "ashi", table: "15iq", start: "2023M06",
-    must: [/indeksi/i], prefer: [/2025\s*=\s*100/], exclude: /muutos|lukum|neliö|kauppa/i,
-    pick: { "alue": /^koko maa/i } },
   { id: "konkurssit", folder: "kony", table: "13fb", start: "2022M07", rolling12: true, baselinePeriod: "2023M06",
     must: [/konkurss/i], prefer: [/vireille/i, /yhteensä/i] },
   // Taulukossa ei ole valmista ikäryhmää 0–17, joten aste lasketaan itse ikäryhmistä 0–3 … 16–17:
@@ -69,6 +65,7 @@ function chooseMeasure(v, cfg) {
     if (!best || score > best.score) best = { i, score };
   });
   if (!best) throw new Error(`ei sopivaa arvoa muuttujassa ${v.text}: ${v.valueTexts.join(" | ")}`);
+  if (process.env.DEBUG_PX) console.log(`  [${cfg.table}] ${v.text}: ${v.valueTexts[best.i]}`);
   return v.values[best.i];
 }
 
@@ -229,6 +226,32 @@ try {
 } catch (e) {
   fail++;
   console.warn(`✗ kotitaloustulot: ${e.message}`);
+}
+
+// Asuntojen hinnat: kuukausitaulukko 15iq alkaa vasta 2025M01, joten lähtötaso on vuoden 2023 keskiarvo
+// vuositaulukosta 13mq. Molempien indeksien perusvuosi on 2025=100, mikä tarkistetaan tekstistä.
+async function asuntohinnat() {
+  const ind = byId.asuntohinnat;
+  const base = { folder: "ashi", must: [/indeksi/i], prefer: [/2025\s*=\s*100/], exclude: /muutos|lukum|neliö|kauppa|kpl/i,
+    pick: { "alue": /^koko maa/i } };
+  const yearly = await statfin({ ...base, table: "13mq", start: "2023" });
+  const monthly = await statfin({ ...base, table: "15iq", start: "2025M01" });
+  const b = yearly.find(([p]) => p === "2023");
+  if (!b || !monthly.length) throw new Error("vuoden 2023 tai kuukausien luvut puuttuvat");
+  const y25 = yearly.find(([p]) => p === "2025");
+  if (y25 && Math.abs(y25[1] - 100) > 1) throw new Error(`vuositaulukon perusvuosi ei ole 2025 (2025 = ${y25[1]})`);
+  const last = monthly.at(-1);
+  ind.series = yearly.concat([last]);
+  ind.baseline = { period: "2023", value: b[1], offset: "vuosi 2023" };
+  ind.latest = { period: last[0], value: last[1] };
+  return `${yearly.map(([p, v]) => `${p} ${v}`).join(", ")} → ${last[0]} ${last[1]}`;
+}
+try {
+  console.log(`✓ asuntohinnat: ${await asuntohinnat()}`);
+  ok++;
+} catch (e) {
+  fail++;
+  console.warn(`✗ asuntohinnat: ${e.message}`);
 }
 
 try {
