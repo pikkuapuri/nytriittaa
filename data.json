@@ -717,6 +717,48 @@
       "note": "Osa kasvusta on koronavuosina lykättyjen konkurssien purkautumista."
     },
     {
+      "id": "asuntohinnat",
+      "group": "Talous",
+      "name": "Vanhojen osakeasuntojen hinnat, koko maa",
+      "barName": "Vanhojen asuntojen hinnat",
+      "unit": "indeksi",
+      "decimals": 1,
+      "worseWhen": "neutral",
+      "auto": true,
+      "note": "Hintaindeksi, 2025 = 100, ei inflaatiokorjattu. Hinnat olivat korkeimmillaan keväällä 2022, ja lasku alkoi korkojen noustessa jo ennen hallituskautta. Lasku pienentää omistajien varallisuutta mutta helpottaa ostajia, siksi väri on harmaa.",
+      "source": {
+        "name": "Tilastokeskus, osakeasuntojen hinnat",
+        "url": "https://stat.fi/tilasto/ashi"
+      },
+      "series": [
+        [
+          "2023",
+          106.6
+        ],
+        [
+          "2024",
+          102.8
+        ],
+        [
+          "2025",
+          100
+        ],
+        [
+          "2026M10",
+          96.9
+        ]
+      ],
+      "baseline": {
+        "period": "2023",
+        "value": 106.6,
+        "offset": "vuosi 2023"
+      },
+      "latest": {
+        "period": "2026M10",
+        "value": 96.9
+      }
+    },
+    {
       "id": "lapsikoyhyys",
       "group": "Toimeentulo",
       "name": "Lapsiköyhyys (pienituloisissa kotitalouksissa asuvat lapset)",
@@ -1113,6 +1155,35 @@
         "url": "https://yle.fi/a/74-20200748"
       },
       "note": "Lähtötaso elokuu 2023 (THL, Tehy-lehden kautta), koska kesäkuun lukua ei löytynyt. Hyvinvointialueet järjestävät hoidon, joten yhteys hallitukseen on välillinen."
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2024-04-01",
+      "title": "300 euron suojaosa poistui työttömyysturvasta ja asumistuesta",
+      "text": "Ennen 300 euroa kuukaudessa sai ansaita ilman vaikutusta etuuteen. Nyt jokainen ansaittu euro pienentää soviteltua päivärahaa 50 sentillä, joten työttömyysturva pienenee enintään noin 150 euroa kuukaudessa.",
+      "source": {
+        "name": "Työttömyyskassa Pro",
+        "url": "https://www.prokassa.fi/uutiset/300-euron-suojaosa-poistuu-1.4.2024-tai-sen-jalkeen-alkavista-hakujaksoista.html"
+      }
+    },
+    {
+      "date": "2024-09-01",
+      "title": "Yleinen arvonlisävero nousi 24 prosentista 25,5 prosenttiin",
+      "text": "Korotus koski useimpia tavaroita ja palveluita, mutta ei esimerkiksi ruokaa.",
+      "source": {
+        "name": "Verohallinto",
+        "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/yleinen-arvonlisaverokanta-nousee-syyskuussa/"
+      }
+    },
+    {
+      "date": "2025-01-01",
+      "title": "Pienyrittäjien arvonlisäveron alarajahuojennus poistui",
+      "text": "Huojennus kevensi alle 30 000 euron liikevaihdon yritysten arvonlisäveroa. Samalla verovelvollisuuden alaraja nousi 15 000 eurosta 20 000 euroon.",
+      "source": {
+        "name": "Tilisanomat",
+        "url": "https://tilisanomat.fi/verotus/alv-alarajahuojennus-poistuu-ja-muita-pienyrittajia-koskevia-muutoksia-1-1-2025-alkaen"
+      }
     }
   ]
 }
