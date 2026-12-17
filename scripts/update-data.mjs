@@ -18,6 +18,9 @@ const STATFIN = [
     must: [], prefer: [/bkt/i], pick: { "sektori": /julkisyhteisöt|^S13/i } },
   { id: "konkurssit", folder: "kony", table: "13fb", start: "2022M07", rolling12: true, baselinePeriod: "2023M06",
     must: [/konkurss/i], prefer: [/vireille/i, /yhteensä/i] },
+  // Yritysdemografia: kasvuyritysten lukumäärä, kaikki toimialat. Vuositilasto, ilmestyy joulukuussa.
+  { id: "kasvuyritykset", folder: "bdem", table: "157n", start: "2023",
+    must: [/kasvuyritysten lukumäärä/i], prefer: [], exclude: /muutos/i, pick: { "toimiala": /^yhteensä/i } },
   // Taulukossa ei ole valmista ikäryhmää 0–17, joten aste lasketaan itse ikäryhmistä 0–3 … 16–17:
   // pienituloisten lasten määrä / kaikki lapset × 100 (sama 60 %:n raja kuin Tilastokeskuksella).
   { id: "lapsikoyhyys", folder: "tjt", table: "128j", start: "2023",

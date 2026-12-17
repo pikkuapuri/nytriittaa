@@ -717,6 +717,35 @@
       "note": "Osa kasvusta on koronavuosina lykättyjen konkurssien purkautumista."
     },
     {
+      "id": "kasvuyritykset",
+      "group": "Talous",
+      "name": "Kasvuyritysten määrä",
+      "unit": "kpl",
+      "decimals": 0,
+      "worseWhen": "down",
+      "auto": true,
+      "showYears": true,
+      "baseline": {
+        "period": "2023",
+        "value": null
+      },
+      "latest": {
+        "period": "2025",
+        "value": 2503
+      },
+      "series": [
+        [
+          "2025",
+          2503
+        ]
+      ],
+      "source": {
+        "name": "Tilastokeskus, yritysdemografia",
+        "url": "https://stat.fi/fi/julkaisu/cmg6473g0xjpn07w7be8rimbs"
+      },
+      "note": "Kasvuyrityksessä on vähintään 10 työntekijää, ja henkilöstö on kasvanut keskimäärin yli 10 % vuodessa kolmen vuoden ajan. Siksi vuoden 2025 luku kuvaa kasvua vuodesta 2022 alkaen, osin ennen hallituskautta. Vuonna 2025 kasvuyrityksissä työskenteli 203 600 henkilöä."
+    },
+    {
       "id": "asuntohinnat",
       "group": "Talous",
       "name": "Vanhojen osakeasuntojen hinnat, koko maa",
