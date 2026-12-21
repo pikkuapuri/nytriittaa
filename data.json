@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "indicators": [
     {
       "id": "tyottomyysaste",
@@ -545,8 +545,8 @@
         "value": 2970
       },
       "latest": {
-        "period": "2026M10",
-        "value": 4092
+        "period": "2026M11",
+        "value": 4185
       },
       "series": [
         [
@@ -712,6 +712,10 @@
         [
           "2026M10",
           4092
+        ],
+        [
+          "2026M11",
+          4185
         ]
       ],
       "source": {
