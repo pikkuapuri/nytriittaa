@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "indicators": [
     {
       "id": "tyottomyysaste",
@@ -797,8 +797,8 @@
           100
         ],
         [
-          "2026M10",
-          96.9
+          "2026M11",
+          95.8
         ]
       ],
       "baseline": {
@@ -807,8 +807,8 @@
         "offset": "vuosi 2023"
       },
       "latest": {
-        "period": "2026M10",
-        "value": 96.9
+        "period": "2026M11",
+        "value": 95.8
       }
     },
     {
